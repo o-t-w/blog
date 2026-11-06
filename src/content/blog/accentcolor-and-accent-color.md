@@ -28,7 +28,7 @@ The `accent-color` CSS property sets the color of HTML form controls. The `Accen
 
 <div class="box">
 <h2>Browser support</h2>
-<p>This feature is not yet implemented in any browser but you can vote for its inclusion in <a href="https://github.com/web-platform-tests/interop/issues/1361">Interop 2027</a>.</p>
+<p>This feature is currently available in Chrome Canary. You can vote for its inclusion in <a href="https://github.com/web-platform-tests/interop/issues/1361">Interop 2027</a>.</p>
 </div>
 
 ## Trying, and failing, to reflect user preferences via `AccentColor` 
@@ -49,7 +49,7 @@ The CSS `accent-color` property sets the color of the following HTML elements: `
 }
 ```
 
-<div style="accent-color: green;">
+<div>
 <div style="display: flex; max-width: 300px; gap: 8px; align-items: center;">
 <input style="width: 20px; height: 20px;" checked type="checkbox">
 <input switch checked type="checkbox">
@@ -60,6 +60,28 @@ The CSS `accent-color` property sets the color of the following HTML elements: `
 </div>
 
 `AccentColor` reflects the value of the `accent-color` property. Given the above code, `AccentColor` will be `green`. 
+
+```css
+.example {
+    color: AccentColor;
+}
+```
+
+```html
+<h2 class="example">AccentColor example</h2>
+```
+
+<style>
+    .example {
+        color: AccentColor;
+    }
+
+    :root {
+    accent-color: green;
+}
+</style>
+
+<h2 class="example">AccentColor example</h2>
 
 ## Why is this better than a CSS variable?
 
